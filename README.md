@@ -6,7 +6,7 @@ Add Student : https://github.com/samarthvabale-prog/Hostel-Management-System/blo
 
 Students : https://github.com/samarthvabale-prog/Hostel-Management-System/blob/main/samm/images/image%203.png
 
-Fee Defaulters : 
+Fee Defaulters : https://github.com/samarthvabale-prog/Hostel-Management-System/blob/main/samm/images/image%204.png
 
 Room Occupants :
 
