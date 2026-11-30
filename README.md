@@ -8,7 +8,7 @@ Students : https://github.com/samarthvabale-prog/Hostel-Management-System/blob/m
 
 Fee Defaulters : https://github.com/samarthvabale-prog/Hostel-Management-System/blob/main/samm/images/image%204.png
 
-Room Occupants :
+Room Occupants : https://github.com/samarthvabale-prog/Hostel-Management-System/blob/main/samm/images/image%205.png
 
 Admissions : 
 
