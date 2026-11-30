@@ -10,5 +10,5 @@ Fee Defaulters : https://github.com/samarthvabale-prog/Hostel-Management-System/
 
 Room Occupants : https://github.com/samarthvabale-prog/Hostel-Management-System/blob/main/samm/images/image%205.png
 
-Admissions : 
+Admissions : https://github.com/samarthvabale-prog/Hostel-Management-System/blob/main/samm/images/image%206.png
 
