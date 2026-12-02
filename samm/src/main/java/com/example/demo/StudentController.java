@@ -21,7 +21,7 @@ public class StudentController {
         return studentRepository.findAll();
     }
 
-    // Add a new student
+    // Add student
     @PostMapping
     public Student addStudent(@RequestBody Student student) {
         return studentRepository.save(student);
@@ -32,10 +32,29 @@ public class StudentController {
     public Student getStudentById(@PathVariable Long id) {
         return studentRepository.findById(id)
                 .orElseThrow(() ->
-                    new RuntimeException("Student not found with ID: " + id));
+                    new RuntimeException("Student not found"));
     }
 
-    // Delete student by ID
+    // Update student
+    @PutMapping("/{id}")
+    public Student updateStudent(
+            @PathVariable Long id,
+            @RequestBody Student updatedStudent) {
+
+        Student student = studentRepository.findById(id)
+                .orElseThrow(() ->
+                    new RuntimeException("Student not found"));
+
+        student.setStudentName(updatedStudent.getStudentName());
+        student.setRoomNumber(updatedStudent.getRoomNumber());
+        student.setAdmissionDate(updatedStudent.getAdmissionDate());
+        student.setFeesPaid(updatedStudent.getFeesPaid());
+        student.setPendingFees(updatedStudent.getPendingFees());
+
+        return studentRepository.save(student);
+    }
+
+    // Delete student
     @DeleteMapping("/{id}")
     public void deleteStudent(@PathVariable Long id) {
         studentRepository.deleteById(id);
