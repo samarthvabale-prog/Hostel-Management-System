@@ -1,5 +1,6 @@
 
 const API_URL = "/api/students";
+let editingStudentId = null;
 
 async function loadStudents() {
     const table = document.getElementById("studentTable");
@@ -50,13 +51,20 @@ async function loadStudents() {
             });
 
             const actionCell = document.createElement("td");
-            const deleteButton = document.createElement("button");
 
+            // Edit button
+            const editButton = document.createElement("button");
+            editButton.textContent = "Edit";
+            editButton.onclick = () => editStudent(student);
+
+            // Delete button
+            const deleteButton = document.createElement("button");
             deleteButton.textContent = "Delete";
             deleteButton.className = "delete-btn";
             deleteButton.onclick = () =>
                 deleteStudent(student.studentID);
 
+            actionCell.appendChild(editButton);
             actionCell.appendChild(deleteButton);
             row.appendChild(actionCell);
 
@@ -70,6 +78,35 @@ async function loadStudents() {
     }
 }
 
+// Edit student
+function editStudent(student) {
+    editingStudentId = student.studentID;
+
+    document.getElementById("studentName").value =
+        student.studentName || "";
+
+    document.getElementById("roomNumber").value =
+        student.roomNumber || "";
+
+    document.getElementById("admissionDate").value =
+        student.admissionDate || "";
+
+    document.getElementById("feesPaid").value =
+        student.feesPaid ?? 0;
+
+    document.getElementById("pendingFees").value =
+        student.pendingFees ?? 0;
+
+    document.querySelector("#studentForm button[type='submit']")
+        .textContent = "Update Student";
+
+    document.getElementById("message").textContent =
+        "Editing student ID: " + student.studentID;
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// Add or update student
 document.getElementById("studentForm").addEventListener(
     "submit", async function(event) {
         event.preventDefault();
@@ -85,22 +122,35 @@ document.getElementById("studentForm").addEventListener(
         const message = document.getElementById("message");
 
         try {
-            const response = await fetch(API_URL, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify(student)
-            });
+            const isEditing = editingStudentId !== null;
+
+            const response = await fetch(
+                isEditing ? API_URL + "/" + editingStudentId : API_URL,
+                {
+                    method: isEditing ? "PUT" : "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(student)
+                }
+            );
 
             if (!response.ok) {
-                throw new Error("Student could not be added");
+                throw new Error("Could not save student details");
             }
 
-            message.textContent = "Student added successfully!";
+            message.textContent = isEditing
+                ? "Student updated successfully!"
+                : "Student added successfully!";
+
             message.style.color = "green";
 
+            editingStudentId = null;
             this.reset();
+
+            document.querySelector("#studentForm button[type='submit']")
+                .textContent = "Add Student";
+
             await loadStudents();
 
         } catch (error) {
@@ -110,6 +160,7 @@ document.getElementById("studentForm").addEventListener(
     }
 );
 
+// Delete student
 async function deleteStudent(id) {
     if (!confirm("Are you sure you want to delete this student?")) {
         return;
