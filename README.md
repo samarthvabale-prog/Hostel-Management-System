@@ -131,31 +131,27 @@ Base URL: `/api/students`
 
 https://hostel-management-system-t0mq.onrender.com
 
+
 ## Screenshots
 
 ### 1. Dashboard
-
-![Dashboard](samm/images/image%201.png)
+![Dashboard](https://raw.githubusercontent.com/samarthvabale-prog/Hostel-Management-System/main/samm/images/image%201.png)
 
 ### 2. Add Student
+![Add Student](https://raw.githubusercontent.com/samarthvabale-prog/Hostel-Management-System/main/samm/images/images%202.png)
 
-![Add Student](samm/images/images%202.png)
-
-### 3. Student Records
-
-![Students](samm/images/image%203.png)
+### 3. Students
+![Students](https://raw.githubusercontent.com/samarthvabale-prog/Hostel-Management-System/main/samm/images/image%203.png)
 
 ### 4. Fee Defaulters
-
-![Fee Defaulters](samm/images/image%204.png)
+![Fee Defaulters](https://raw.githubusercontent.com/samarthvabale-prog/Hostel-Management-System/main/samm/images/image%204.png)
 
 ### 5. Room Occupants
-
-![Room Occupants](samm/images/image%205.png)
+![Room Occupants](https://raw.githubusercontent.com/samarthvabale-prog/Hostel-Management-System/main/samm/images/image%205.png)
 
 ### 6. Admissions
+![Admissions](https://raw.githubusercontent.com/samarthvabale-prog/Hostel-Management-System/main/samm/images/image%206.png)
 
-![Admissions](samm/images/image%206.png)
 
 ## Author
 
