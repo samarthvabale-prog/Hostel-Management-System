@@ -1,185 +1,260 @@
-
 const API_URL = "/api/students";
-let editingStudentId = null;
+let students = [];
+const $ = (id) => document.getElementById(id);
+
+function getId(student) { return student.studentID ?? student.id; }
+function getName(student) { return student.studentName ?? student.name ?? ""; }
+
+function money(value) {
+  return "₹" + Number(value || 0).toLocaleString("en-IN", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+}
+
+/* SINGLE-PAGE NAVIGATION */
+function showSection(sectionId) {
+  document.querySelectorAll(".page-section").forEach(section => {
+    section.classList.remove("active");
+  });
+
+  const selectedSection = $(sectionId);
+  if (selectedSection) selectedSection.classList.add("active");
+
+  document.querySelectorAll(".nav-link").forEach(link => {
+    link.classList.toggle("active", link.dataset.target === sectionId);
+  });
+}
+
+document.querySelectorAll(".nav-link").forEach(link => {
+  link.addEventListener("click", function() {
+    showSection(this.dataset.target);
+  });
+});
+
+function showRegistration() {
+  showSection("registration");
+  $("studentName").focus();
+}
+
+function showMessage(message, isError = false) {
+  $("message").textContent = message;
+  $("message").style.color = isError ? "#d14343" : "#16845b";
+}
+
+function resetForm() {
+  $("studentForm").reset();
+  $("studentId").value = "";
+  $("formTitle").textContent = "Register New Student";
+  $("saveButton").textContent = "Save Student";
+  showMessage("");
+}
 
 async function loadStudents() {
-    const table = document.getElementById("studentTable");
+  try {
+    const response = await fetch(API_URL);
+    if (!response.ok) throw new Error("Could not load student records.");
 
-    try {
-        const response = await fetch(API_URL);
+    students = await response.json();
+    if (!Array.isArray(students)) students = [];
 
-        if (!response.ok) {
-            throw new Error("Unable to load students");
-        }
-
-        const students = await response.json();
-
-        document.getElementById("totalStudents").textContent =
-            students.length;
-
-        const pending = students.reduce(
-            (sum, student) => sum + Number(student.pendingFees || 0), 0
-        );
-
-        document.getElementById("totalPending").textContent =
-            "₹" + pending.toFixed(2);
-
-        table.innerHTML = "";
-
-        if (students.length === 0) {
-            table.innerHTML =
-                '<tr><td colspan="7">No students found.</td></tr>';
-            return;
-        }
-
-        students.forEach(student => {
-            const row = document.createElement("tr");
-
-            const values = [
-                student.studentID,
-                student.studentName,
-                student.roomNumber,
-                student.admissionDate,
-                student.feesPaid,
-                student.pendingFees
-            ];
-
-            values.forEach(value => {
-                const cell = document.createElement("td");
-                cell.textContent = value ?? "";
-                row.appendChild(cell);
-            });
-
-            const actionCell = document.createElement("td");
-
-            // Edit button
-            const editButton = document.createElement("button");
-            editButton.textContent = "Edit";
-            editButton.onclick = () => editStudent(student);
-
-            // Delete button
-            const deleteButton = document.createElement("button");
-            deleteButton.textContent = "Delete";
-            deleteButton.className = "delete-btn";
-            deleteButton.onclick = () =>
-                deleteStudent(student.studentID);
-
-            actionCell.appendChild(editButton);
-            actionCell.appendChild(deleteButton);
-            row.appendChild(actionCell);
-
-            table.appendChild(row);
-        });
-
-    } catch (error) {
-        table.innerHTML =
-            '<tr><td colspan="7">Unable to load students. Check backend.</td></tr>';
-        console.error(error);
-    }
+    renderDashboard();
+    renderStudents();
+    renderReports();
+  } catch (error) {
+    console.error(error);
+    $("studentTable").innerHTML =
+      `<tr><td colspan="7" class="empty">Unable to load students. Check your backend.</td></tr>`;
+  }
 }
 
-// Edit student
-function editStudent(student) {
-    editingStudentId = student.studentID;
+function renderDashboard() {
+  const rooms = new Set(students.map(s => s.roomNumber).filter(Boolean));
+  const pending = students.reduce((sum, s) => sum + Number(s.pendingFees || 0), 0);
+  const defaulters = students.filter(s => Number(s.pendingFees || 0) > 0);
 
-    document.getElementById("studentName").value =
-        student.studentName || "";
-
-    document.getElementById("roomNumber").value =
-        student.roomNumber || "";
-
-    document.getElementById("admissionDate").value =
-        student.admissionDate || "";
-
-    document.getElementById("feesPaid").value =
-        student.feesPaid ?? 0;
-
-    document.getElementById("pendingFees").value =
-        student.pendingFees ?? 0;
-
-    document.querySelector("#studentForm button[type='submit']")
-        .textContent = "Update Student";
-
-    document.getElementById("message").textContent =
-        "Editing student ID: " + student.studentID;
-
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  $("totalStudents").textContent = students.length;
+  $("occupiedRooms").textContent = rooms.size;
+  $("totalPendingFees").textContent = money(pending);
+  $("totalDefaulters").textContent = defaulters.length;
 }
 
-// Add or update student
-document.getElementById("studentForm").addEventListener(
-    "submit", async function(event) {
-        event.preventDefault();
+function renderStudents() {
+  const search = $("studentSearch").value.toLowerCase();
+  const filtered = students.filter(s =>
+    getName(s).toLowerCase().includes(search) ||
+    String(s.roomNumber || "").toLowerCase().includes(search) ||
+    String(getId(s) || "").toLowerCase().includes(search)
+  );
 
-        const student = {
-            studentName: document.getElementById("studentName").value,
-            roomNumber: document.getElementById("roomNumber").value,
-            admissionDate: document.getElementById("admissionDate").value,
-            feesPaid: Number(document.getElementById("feesPaid").value),
-            pendingFees: Number(document.getElementById("pendingFees").value)
-        };
+  if (!filtered.length) {
+    $("studentTable").innerHTML =
+      `<tr><td colspan="7" class="empty">No students found.</td></tr>`;
+    return;
+  }
 
-        const message = document.getElementById("message");
+  $("studentTable").innerHTML = filtered.map(s => `
+    <tr>
+      <td>${escapeHTML(getId(s))}</td>
+      <td>${escapeHTML(getName(s))}</td>
+      <td>${escapeHTML(s.roomNumber || "")}</td>
+      <td>${escapeHTML(s.admissionDate || "")}</td>
+      <td>${money(s.feesPaid)}</td>
+      <td>${money(s.pendingFees)}</td>
+      <td>
+        <button class="action-btn edit-btn" onclick="editStudent('${escapeHTML(getId(s))}')">Edit</button>
+        <button class="action-btn delete-btn" onclick="deleteStudent('${escapeHTML(getId(s))}')">Delete</button>
+      </td>
+    </tr>
+  `).join("");
+}
 
-        try {
-            const isEditing = editingStudentId !== null;
+function renderReports() {
+  const defaulters = students.filter(s => Number(s.pendingFees || 0) > 0);
 
-            const response = await fetch(
-                isEditing ? API_URL + "/" + editingStudentId : API_URL,
-                {
-                    method: isEditing ? "PUT" : "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify(student)
-                }
-            );
+  $("defaulterTable").innerHTML = defaulters.length
+    ? defaulters.map(s => `
+      <tr>
+        <td>${escapeHTML(getId(s))}</td>
+        <td>${escapeHTML(getName(s))}</td>
+        <td>${escapeHTML(s.roomNumber || "")}</td>
+        <td>${money(s.pendingFees)}</td>
+      </tr>
+    `).join("")
+    : `<tr><td colspan="4" class="empty">No pending fee defaulters.</td></tr>`;
 
-            if (!response.ok) {
-                throw new Error("Could not save student details");
-            }
+  const occupants = [...students].sort((a, b) =>
+    String(a.roomNumber || "").localeCompare(String(b.roomNumber || ""))
+  );
 
-            message.textContent = isEditing
-                ? "Student updated successfully!"
-                : "Student added successfully!";
+  $("roomOccupantTable").innerHTML = occupants.length
+    ? occupants.map(s => `
+      <tr>
+        <td>${escapeHTML(s.roomNumber || "")}</td>
+        <td>${escapeHTML(getId(s))}</td>
+        <td>${escapeHTML(getName(s))}</td>
+      </tr>
+    `).join("")
+    : `<tr><td colspan="3" class="empty">No room occupants found.</td></tr>`;
 
-            message.style.color = "green";
+  searchAdmissions();
+}
 
-            editingStudentId = null;
-            this.reset();
+function searchAdmissions() {
+  const start = $("startDate").value;
+  const end = $("endDate").value;
 
-            document.querySelector("#studentForm button[type='submit']")
-                .textContent = "Add Student";
+  if (start && end && start > end) {
+    $("admissionTable").innerHTML =
+      `<tr><td colspan="4" class="empty">Start date must be before end date.</td></tr>`;
+    return;
+  }
 
-            await loadStudents();
+  const results = students.filter(s => {
+    const date = s.admissionDate || "";
+    return date && (!start || date >= start) && (!end || date <= end);
+  });
 
-        } catch (error) {
-            message.textContent = error.message;
-            message.style.color = "red";
-        }
-    }
-);
+  $("admissionTable").innerHTML = results.length
+    ? results.map(s => `
+      <tr>
+        <td>${escapeHTML(getId(s))}</td>
+        <td>${escapeHTML(getName(s))}</td>
+        <td>${escapeHTML(s.roomNumber || "")}</td>
+        <td>${escapeHTML(s.admissionDate || "")}</td>
+      </tr>
+    `).join("")
+    : `<tr><td colspan="4" class="empty">No admissions found for this date range.</td></tr>`;
+}
 
-// Delete student
+function editStudent(id) {
+  const student = students.find(s => String(getId(s)) === String(id));
+  if (!student) return;
+
+  $("studentId").value = getId(student);
+  $("studentName").value = getName(student);
+  $("roomNumber").value = student.roomNumber || "";
+  $("admissionDate").value = student.admissionDate || "";
+  $("feesPaid").value = student.feesPaid ?? 0;
+  $("pendingFees").value = student.pendingFees ?? 0;
+  $("formTitle").textContent = "Update Student Details";
+  $("saveButton").textContent = "Update Student";
+
+  showRegistration();
+}
+
 async function deleteStudent(id) {
-    if (!confirm("Are you sure you want to delete this student?")) {
-        return;
-    }
+  if (!confirm("Are you sure you want to delete this student?")) return;
 
-    try {
-        const response = await fetch(API_URL + "/" + id, {
-            method: "DELETE"
-        });
+  try {
+    const response = await fetch(`${API_URL}/${id}`, { method: "DELETE" });
+    if (!response.ok) throw new Error("Delete failed.");
 
-        if (!response.ok) {
-            throw new Error("Could not delete student");
-        }
-
-        await loadStudents();
-
-    } catch (error) {
-        alert(error.message);
-    }
+    await loadStudents();
+    showMessage("Student deleted successfully.");
+  } catch (error) {
+    showMessage(error.message, true);
+  }
 }
 
+$("studentForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const id = $("studentId").value;
+  const student = {
+    studentName: $("studentName").value.trim(),
+    roomNumber: $("roomNumber").value.trim(),
+    admissionDate: $("admissionDate").value,
+    feesPaid: Number($("feesPaid").value),
+    pendingFees: Number($("pendingFees").value)
+  };
+
+  if (student.feesPaid < 0 || student.pendingFees < 0) {
+    showMessage("Fees cannot be negative.", true);
+    return;
+  }
+
+  const url = id ? `${API_URL}/${id}` : API_URL;
+  const method = id ? "PUT" : "POST";
+
+  try {
+    const response = await fetch(url, {
+      method,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(student)
+    });
+
+    if (!response.ok) {
+      throw new Error("Could not save student. Check the backend fields.");
+    }
+
+    resetForm();
+    await loadStudents();
+    showMessage(id ? "Student updated successfully!" : "Student registered successfully!");
+    showSection("students");
+  } catch (error) {
+    showMessage(error.message, true);
+  }
+});
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+$("studentSearch").addEventListener("input", renderStudents);
+$("searchAdmissions").addEventListener("click", searchAdmissions);
+
+$("clearAdmissions").addEventListener("click", () => {
+  $("startDate").value = "";
+  $("endDate").value = "";
+  searchAdmissions();
+});
+
+showSection("dashboard");
 loadStudents();
