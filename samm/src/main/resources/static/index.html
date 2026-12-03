@@ -1,86 +1,115 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hostel Admin Dashboard</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hostel Management System</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">H</div>
+      <div><strong>HostelHub</strong><small>Management System</small></div>
+    </div>
 
-<header>
-    <h1>Hostel Admin</h1>
-    <p>Hostel Management System</p>
-</header>
+    <p class="menu-title">MAIN MENU</p>
+    <button type="button" class="nav-link active" data-target="dashboard">▦ Dashboard</button>
+    <button type="button" class="nav-link" data-target="registration">＋ Add Student</button>
+    <button type="button" class="nav-link" data-target="students">♙ Students</button>
 
-<main class="container">
+    <p class="menu-title">REPORTS</p>
+    <button type="button" class="nav-link" data-target="defaulters">₹ Fee Defaulters</button>
+    <button type="button" class="nav-link" data-target="rooms">▤ Room Occupants</button>
+    <button type="button" class="nav-link" data-target="admissions">▣ Admissions</button>
 
-    <h2>Dashboard Overview</h2>
+    <div class="sidebar-bottom"><span class="status-dot"></span> System Online</div>
+  </aside>
 
-    <section class="cards">
-        <div class="card">
-            <h3>Total Students</h3>
-            <p id="totalStudents">0</p>
-        </div>
+  <main class="main-content">
+    <header class="topbar">
+      <div>
+        <h1>Hostel Dashboard</h1>
+        <p>Manage students, rooms and hostel fees</p>
+      </div>
+      <div class="admin-chip">Administrator</div>
+    </header>
 
-        <div class="card">
-            <h3>Total Pending Fees</h3>
-            <p id="totalPending">₹0</p>
-        </div>
+    <section id="dashboard" class="section page-section active">
+      <div class="section-heading">
+        <div><h2>Overview</h2><p>Hostel management summary</p></div>
+        <button type="button" class="primary-btn" onclick="showRegistration()">+ Add Student</button>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-icon blue">♙</div><p>Total Students</p><h2 id="totalStudents">0</h2><small>Registered residents</small></div>
+        <div class="stat-card"><div class="stat-icon purple">▤</div><p>Occupied Rooms</p><h2 id="occupiedRooms">0</h2><small>Rooms currently in use</small></div>
+        <div class="stat-card"><div class="stat-icon orange">₹</div><p>Pending Fees</p><h2 id="totalPendingFees">₹0.00</h2><small>Total outstanding amount</small></div>
+        <div class="stat-card"><div class="stat-icon red">!</div><p>Fee Defaulters</p><h2 id="totalDefaulters">0</h2><small>Students with pending fees</small></div>
+      </div>
     </section>
 
-    <section class="panel">
-        <h2>Add Student</h2>
-
-        <form id="studentForm">
-            <div class="form-grid">
-                <input id="studentName" placeholder="Student Name" required>
-                <input id="roomNumber" placeholder="Room Number" required>
-                <input id="admissionDate" type="date" required>
-                <input id="feesPaid" type="number" min="0" step="0.01"
-                       placeholder="Fees Paid" required>
-                <input id="pendingFees" type="number" min="0" step="0.01"
-                       placeholder="Pending Fees" required>
-            </div>
-
-            <button type="submit">Add Student</button>
-        </form>
-
-        <p id="message"></p>
-    </section>
-
-    <section class="panel">
-        <h2>Student Records</h2>
-
-        <button type="button" onclick="loadStudents()">
-            Refresh Students
-        </button>
-
-        <div class="table-wrap">
-            <table>
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Name</th>
-                        <th>Room</th>
-                        <th>Admission Date</th>
-                        <th>Fees Paid</th>
-                        <th>Pending Fees</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody id="studentTable">
-                    <tr>
-                        <td colspan="7">Loading students...</td>
-                    </tr>
-                </tbody>
-            </table>
+    <section id="registration" class="panel section page-section">
+      <div class="panel-heading"><div><h2 id="formTitle">Register New Student</h2><p>Enter the hostel resident details below</p></div></div>
+      <form id="studentForm" class="form-grid">
+        <input type="hidden" id="studentId">
+        <div class="form-group"><label for="studentName">Student Name</label><input type="text" id="studentName" placeholder="Enter student name" required></div>
+        <div class="form-group"><label for="roomNumber">Room Number</label><input type="text" id="roomNumber" placeholder="Example: 101" required></div>
+        <div class="form-group"><label for="admissionDate">Admission Date</label><input type="date" id="admissionDate" required></div>
+        <div class="form-group"><label for="feesPaid">Fees Paid (₹)</label><input type="number" id="feesPaid" min="0" step="0.01" placeholder="0.00" required></div>
+        <div class="form-group"><label for="pendingFees">Pending Fees (₹)</label><input type="number" id="pendingFees" min="0" step="0.01" placeholder="0.00" required></div>
+        <div class="form-actions">
+          <button type="submit" class="primary-btn" id="saveButton">Save Student</button>
+          <button type="button" class="secondary-btn" onclick="resetForm()">Clear</button>
         </div>
+      </form>
+      <p id="message" class="message" aria-live="polite"></p>
     </section>
 
-</main>
+    <section id="students" class="panel section page-section">
+      <div class="panel-heading">
+        <div><h2>Student Records</h2><p>All registered hostel residents</p></div>
+        <input class="search-input" id="studentSearch" type="search" placeholder="Search students...">
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Student ID</th><th>Student Name</th><th>Room</th><th>Admission Date</th><th>Fees Paid</th><th>Pending Fees</th><th>Actions</th></tr></thead>
+        <tbody id="studentTable"><tr><td colspan="7" class="empty">Loading students...</td></tr></tbody>
+      </table></div>
+    </section>
 
+    <section id="defaulters" class="panel section page-section">
+      <div class="panel-heading"><div><h2>Pending Fee Defaulters</h2><p>Students who have outstanding hostel fees</p></div></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Student ID</th><th>Student Name</th><th>Room</th><th>Pending Fees</th></tr></thead>
+        <tbody id="defaulterTable"></tbody>
+      </table></div>
+    </section>
+
+    <section id="rooms" class="panel section page-section">
+      <div class="panel-heading"><div><h2>Room Occupants</h2><p>Students grouped by their room number</p></div></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Room Number</th><th>Student ID</th><th>Student Name</th></tr></thead>
+        <tbody id="roomOccupantTable"></tbody>
+      </table></div>
+    </section>
+
+    <section id="admissions" class="panel section page-section">
+      <div class="panel-heading"><div><h2>Admissions by Date Range</h2><p>Find students admitted between two dates</p></div></div>
+      <div class="date-filters">
+        <div class="form-group"><label for="startDate">Start Date</label><input type="date" id="startDate"></div>
+        <div class="form-group"><label for="endDate">End Date</label><input type="date" id="endDate"></div>
+        <button type="button" class="primary-btn" id="searchAdmissions">Search</button>
+        <button type="button" class="secondary-btn" id="clearAdmissions">Clear</button>
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Student ID</th><th>Student Name</th><th>Room</th><th>Admission Date</th></tr></thead>
+        <tbody id="admissionTable"></tbody>
+      </table></div>
+    </section>
+
+    <footer>HostelHub · Hostel Management System</footer>
+  </main>
+</div>
 <script src="script.js"></script>
 </body>
 </html>
