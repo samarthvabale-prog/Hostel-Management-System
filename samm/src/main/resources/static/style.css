@@ -3,87 +3,88 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: Arial, sans-serif;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #f3f5f9;
-    color: #263449;
+    background: #f4f6f9;
+    color: #333;
 }
 
 .container {
-    width: 95%;
+    width: 90%;
     max-width: 1200px;
-    margin: 25px auto;
+    margin: 30px auto;
 }
 
 header {
-    background: #293f83;
+    background: #263b80;
     color: white;
-    padding: 22px;
-    border-radius: 7px;
-    margin-bottom: 22px;
+    padding: 25px;
+    border-radius: 8px;
+    margin-bottom: 25px;
 }
 
 header h1 {
     font-size: 28px;
-    margin-bottom: 7px;
+    margin-bottom: 8px;
 }
 
 header p {
     font-size: 14px;
+    color: #e0e5ff;
 }
 
-.dashboard,
-.form-section,
-.records {
+section {
     background: white;
     padding: 22px;
-    margin-bottom: 22px;
-    border-radius: 7px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    margin-bottom: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
-h2 {
-    color: #293f83;
+section h2 {
     margin-bottom: 18px;
+    color: #263b80;
 }
 
 .cards {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
+    gap: 20px;
 }
 
 .card {
-    background: #edf1ff;
-    border-left: 5px solid #293f83;
-    padding: 20px;
-    border-radius: 6px;
+    background: #eef2ff;
+    padding: 22px;
+    border-radius: 8px;
+    border-left: 5px solid #263b80;
 }
 
 .card h3 {
-    font-size: 15px;
+    font-size: 16px;
     margin-bottom: 12px;
+    color: #555;
 }
 
 .card h2 {
+    font-size: 28px;
     margin: 0;
-    font-size: 25px;
+    color: #263b80;
 }
 
 form {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, 1fr);
     gap: 12px;
 }
 
-label {
+form label {
     font-weight: bold;
-    align-self: center;
+    font-size: 14px;
 }
 
-input {
+form input {
     width: 100%;
     padding: 11px;
     border: 1px solid #ccc;
@@ -91,76 +92,61 @@ input {
     font-size: 14px;
 }
 
-input:focus {
-    outline: none;
-    border-color: #293f83;
-}
-
-.buttons {
-    grid-column: 1 / -1;
-    display: flex;
-    gap: 10px;
-}
-
-button {
+form button {
+    padding: 12px 20px;
     border: none;
-    padding: 11px 18px;
     border-radius: 5px;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-.buttons button {
-    flex: 1;
-    background: #293f83;
+    background: #263b80;
     color: white;
+    cursor: pointer;
 }
 
-.buttons button:hover {
-    background: #1d2e65;
+form button:hover {
+    background: #192b65;
 }
 
-#message {
-    grid-column: 1 / -1;
-    margin-top: 5px;
-}
-
-.table-container {
-    width: 100%;
+.records {
     overflow-x: auto;
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
-    min-width: 750px;
-}
-
-thead {
-    background: #293f83;
-    color: white;
+    min-width: 650px;
 }
 
 th, td {
-    padding: 13px 12px;
+    padding: 13px;
     text-align: left;
     border-bottom: 1px solid #ddd;
-    font-size: 13px;
 }
 
-tbody tr:hover {
+th {
+    background: #263b80;
+    color: white;
+}
+
+tr:hover {
     background: #f5f7fc;
 }
 
-.edit {
-    background: #293f83;
+td button {
+    padding: 7px 12px;
+    margin: 2px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    background: #263b80;
     color: white;
-    margin-right: 4px;
 }
 
-.delete {
-    background: #dc4141;
-    color: white;
+td button:last-child {
+    background: #d94343;
+}
+
+#message {
+    margin-top: 12px;
+    font-weight: bold;
 }
 
 @media (max-width: 700px) {
@@ -170,10 +156,7 @@ tbody tr:hover {
     }
 
     .container {
-        width: 96%;
-    }
-
-    .buttons {
-        flex-direction: column;
+        width: 95%;
+        margin: 15px auto;
     }
 }
