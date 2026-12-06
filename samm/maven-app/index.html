@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostel Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>Hostel Admin</h2>
+        <a href="#">Dashboard</a>
+        <a href="#registration">Add Student</a>
+        <a href="#students">Student Details</a>
+        <a href="#defaulters">Fee Defaulters</a>
+        <a href="#rooms">Room Occupants</a>
+        <a href="#admissions">Admission Reports</a>
+    </div>
+
+    <div class="main">
+
+        <header>
+            <h1>Hostel Management System</h1>
+            <p>Manage Hostel Residents, Rooms and Fees</p>
+        </header>
+
+        <!-- Dashboard -->
+        <section class="cards">
+
+            <div class="card">
+                <h3>Total Students</h3>
+                <h2 id="totalStudents">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Occupied Rooms</h3>
+                <h2 id="occupiedRooms">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Total Pending Fees</h3>
+                <h2 id="totalPendingFees">₹0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Fee Defaulters</h3>
+                <h2 id="totalDefaulters">0</h2>
+            </div>
+
+        </section>
+
+        <!-- Student Registration -->
+        <section id="registration" class="panel">
+
+            <h2>Student Registration</h2>
+
+            <form id="studentForm">
+
+                <input type="text" id="studentName"
+                    placeholder="Student Name" required>
+
+                <input type="text" id="roomNumber"
+                    placeholder="Room Number" required>
+
+                <label for="admissionDate">Admission Date</label>
+                <input type="date" id="admissionDate" required>
+
+                <input type="number" id="feesPaid"
+                    placeholder="Fees Paid" min="0" step="0.01" required>
+
+                <input type="number" id="pendingFees"
+                    placeholder="Pending Fees" min="0" step="0.01" required>
+
+                <button type="submit" id="saveButton">
+                    Add Student
+                </button>
+
+            </form>
+
+            <p id="message"></p>
+
+        </section>
+
+        <!-- Student Details -->
+        <section id="students" class="panel">
+
+            <h2>Student Details</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Student Name</th>
+                        <th>Room Number</th>
+                        <th>Admission Date</th>
+                        <th>Fees Paid</th>
+                        <th>Pending Fees</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="studentTable"></tbody>
+            </table>
+
+        </section>
+
+        <!-- Fee Defaulters Report -->
+        <section id="defaulters" class="panel">
+
+            <h2>Pending Fee Defaulters</h2>
+            <p>Students who have pending hostel fees.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Student Name</th>
+                        <th>Room Number</th>
+                        <th>Pending Fees</th>
+                    </tr>
+                </thead>
+
+                <tbody id="defaulterTable"></tbody>
+            </table>
+
+        </section>
+
+        <!-- Room Occupants Report -->
+        <section id="rooms" class="panel">
+
+            <h2>Room Occupants</h2>
+            <p>View students staying in each hostel room.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Room Number</th>
+                        <th>Student ID</th>
+                        <th>Student Name</th>
+                    </tr>
+                </thead>
+
+                <tbody id="roomOccupantTable"></tbody>
+            </table>
+
+        </section>
+
+        <!-- Admission Date Report -->
+        <section id="admissions" class="panel">
+
+            <h2>Admissions by Date Range</h2>
+
+            <label for="startDate">Start Date</label>
+            <input type="date" id="startDate">
+
+            <label for="endDate">End Date</label>
+            <input type="date" id="endDate">
+
+            <button type="button" id="searchAdmissions">
+                Search Admissions
+            </button>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Student Name</th>
+                        <th>Room Number</th>
+                        <th>Admission Date</th>
+                    </tr>
+                </thead>
+
+                <tbody id="admissionTable"></tbody>
+            </table>
+
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
