@@ -129,8 +129,7 @@ Base URL: `/api/students`
 
 **Hosted Application:**
 
-https://hostel-management-system-t0mq.onrender.com
-
+hostel-management-system-production-ad71378d.up.railway.app
 
 
 ## Screenshots
