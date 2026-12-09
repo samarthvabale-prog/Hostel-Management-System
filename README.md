@@ -134,23 +134,23 @@ hostel-management-system-production-ad71378d.up.railway.app
 
 ## Screenshots
 
-### 1. Dashboard
-<img src="https://raw.githubusercontent.com/samarthvabale-prog/Hostel-Management-System/main/samm/images/image%201.png" width="800" alt="Hostel Dashboard">
+<h2>1. Dashboard</h2>
+<img src="/images/dashboard.png" alt="Hostel Dashboard" width="100">
 
-### 2. Add Student
-<img src="https://raw.githubusercontent.com/samarthvabale-prog/Hostel-Management-System/main/samm/images/images%202.png" width="800" alt="Add Student">
+<h2>2. Add Student</h2>
+<img src="/images/add-student.png" alt="Add Student" width="100">
 
-### 3. Students
-<img src="https://raw.githubusercontent.com/samarthvabale-prog/Hostel-Management-System/main/samm/images/image%203.png" width="800" alt="Student Records">
+<h2>3. Students</h2>
+<img src="/images/students.png" alt="Student Records" width="100">
 
-### 4. Fee Defaulters
-<img src="https://raw.githubusercontent.com/samarthvabale-prog/Hostel-Management-System/main/samm/images/image%204.png" width="800" alt="Fee Defaulters">
+<h2>4. Fee Defaulters</h2>
+<img src="/images/defaulters.png" alt="Fee Defaulters" width="100">
 
-### 5. Room Occupants
-<img src="https://raw.githubusercontent.com/samarthvabale-prog/Hostel-Management-System/main/samm/images/image%205.png" width="800" alt="Room Occupants">
+<h2>5. Room Occupants</h2>
+<img src="/images/rooms.png" alt="Room Occupants" width="100">
 
-### 6. Admissions
-<img src="https://raw.githubusercontent.com/samarthvabale-prog/Hostel-Management-System/main/samm/images/image%206.png" width="800" alt="Admissions">
+<h2>6. Admissions</h2>
+<img src="/images/admissions.png" alt="Admissions" width="100">
 
 ## Author
 
