@@ -132,26 +132,6 @@ Base URL: `/api/students`
 hostel-management-system-production-ad71378d.up.railway.app
 
 
-## Screenshots
-
-<h2>1. Dashboard</h2>
-<img src="/images/dashboard.png" alt="Hostel Dashboard" width="100">
-
-<h2>2. Add Student</h2>
-<img src="/images/add-student.png" alt="Add Student" width="100">
-
-<h2>3. Students</h2>
-<img src="/images/students.png" alt="Student Records" width="100">
-
-<h2>4. Fee Defaulters</h2>
-<img src="/images/defaulters.png" alt="Fee Defaulters" width="100">
-
-<h2>5. Room Occupants</h2>
-<img src="/images/rooms.png" alt="Room Occupants" width="100">
-
-<h2>6. Admissions</h2>
-<img src="/images/admissions.png" alt="Admissions" width="100">
-
 ## Author
 
 **Name:** Samarth Sainath Vabale
