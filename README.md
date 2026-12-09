@@ -159,3 +159,42 @@ hostel-management-system-production-ad71378d.up.railway.app
 **USN:** 4AL25CS403
 
 **Project:** Hostel Management System
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<img width="1916" height="922" alt="image 6" src="https://github.com/user-attachments/assets/e8fa29b6-8d9c-4ba5-bac6-16cdd977fd31" />
+<img width="1917" height="935" alt="image 5" src="https://github.com/user-attachments/assets/4546238f-7801-48ad-8105-e2a9cd9ac666" />
+<img width="1917" height="922" alt="image 4" src="https://github.com/user-attachments/assets/d94db1a8-79f2-4e72-ba6e-8df0495e56f4" />
+<img width="1917" height="925" alt="image 3" src="https://github.com/user-attachments/assets/2c32e038-b3b3-48a4-9d70-8fbb92d20d67" />
+<img width="1917" height="932" alt="image 2" src="https://github.com/user-attachments/assets/72283dea-8d54-4cbf-8c10-dbbd83c7ab1b" />
+<img width="1917" height="935" alt="image 1" src="https://github.com/user-attachments/assets/f3b98741-d1dc-4b4c-aede-87b7684c89b6" />
