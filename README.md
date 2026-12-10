@@ -129,7 +129,7 @@ Base URL: `/api/students`
 
 **Hosted Application:**
 
-hostel-management-system-production-ad71378d.up.railway.app
+(https://hostel-management-system-production-ad71378d.up.railway.app/)
 
 
 ## Author
